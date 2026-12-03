@@ -67,6 +67,8 @@ dd a:hover { color: var(--gold); }
   canvas { height: 6.2rem; }
   .content { padding: 1.1rem; }
   h2 { margin-bottom: .45rem; }
+  dl div { grid-template-columns: 1fr; gap: 0; }
+  dl div + div { margin-top: .35rem; }
 }
 @media (max-width: 360px) {
   nav { gap: .55rem; }
