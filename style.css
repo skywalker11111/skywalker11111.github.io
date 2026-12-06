@@ -42,14 +42,14 @@ h1 { margin-bottom: clamp(2.7rem,5vw,5.1rem); font: 400 clamp(4rem,7.5vw,8rem)/1
 h1::before { content: ""; display: block; width: 2.8rem; height: 2px; background: var(--gold); margin-bottom: 1.05rem; }
 .sections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "about projects" "about hobbies" "about contact"; align-items: stretch; gap: clamp(.9rem,1.5vw,1.7rem); padding-block: clamp(2rem,3.5vw,3.6rem) clamp(2.5rem,5vw,5rem); }
 .sections section { display: grid; grid-template-columns: 39% minmax(0,1fr); background: #191a16; border: 1px solid var(--line); scroll-margin-block-start: 1rem; min-width: 0; }
-.sections #about { grid-area: about; display: block; }
+.sections #about { grid-area: about; display: block; align-self: start; }
 #projects { grid-area: projects; }
-#hobbies { grid-area: hobbies; }
+.sections #hobbies { grid-area: hobbies; display: block; }
 #contact { grid-area: contact; }
 .sections section:target { border-color: #bea074; }
 .sections section:focus { outline: none; }
 .plate { position: relative; display: grid; align-items: center; overflow: hidden; border-right: 1px solid #393b30; background-color: #171914; background-image: linear-gradient(#afa0780a 1px,transparent 1px),linear-gradient(90deg,#afa0780a 1px,transparent 1px),radial-gradient(ellipse at 50% 72%,#947d4c18,transparent 68%); background-size: 20px 20px,20px 20px,100% 100%; }
-#about .plate { border-right: 0; border-bottom: 1px solid #393b30; }
+#about .plate, #hobbies .plate { border-right: 0; border-bottom: 1px solid #393b30; }
 .plate::before,.plate::after { content: ""; position: absolute; width: .38rem; height: .38rem; background: linear-gradient(#82765b,#82765b) center/1px 100% no-repeat,linear-gradient(#82765b,#82765b) center/100% 1px no-repeat; }
 .plate::before { left: .7rem; top: .7rem; }.plate::after { right: .7rem; bottom: .7rem; }
 canvas { display: block; width: 100%; height: clamp(6.7rem,9.5vw,9.4rem); }
@@ -57,6 +57,9 @@ canvas { display: block; width: 100%; height: clamp(6.7rem,9.5vw,9.4rem); }
 h2 { font: 400 clamp(1.5rem,1.95vw,2rem)/1.35 var(--display); letter-spacing: -.025em; margin: 0 0 .75rem; }
 dl, .content > p { color: #bbb8ab; }
 .bio { margin-top: .9rem; line-height: 1.75; }
+.hobby-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; }
+.hobby-list h3 { margin: 0 0 .25rem; color: var(--gold); font-size: 1rem; font-weight: 600; }
+.hobby-list p { color: #bbb8ab; line-height: 1.75; }
 dl div { display: grid; grid-template-columns: 4.4rem 1fr; gap: .3rem; }
 dd { color: #c6a574; overflow-wrap: anywhere; min-width: 0; }
 dd a { text-decoration: underline; text-underline-offset: .18em; }
