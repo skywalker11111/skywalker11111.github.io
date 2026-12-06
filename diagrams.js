@@ -139,7 +139,31 @@
     path(ctx, "M235 23v6m-3-3h6 M255 47v4m-2-2h4 M86 51v4m-2-2h4", ink.brass, 0.7);
   }
 
-  const drawings = { profile: drawProfile, projects: drawProjects, comms: drawComms };
+  function drawHobbies(ctx) {
+    ctx.save();
+    ctx.setLineDash([2, 4]);
+    path(ctx, "M56 63H264 M139 12V114", ink.shadow, 0.67);
+    ctx.restore();
+    path(ctx, "M170 91H239Q256 91 256 76V61H205", ink.brass, 1.1);
+    path(ctx, "M172 102H239Q268 102 268 76V50H203", ink.copper, 0.85);
+    for (let x = 187; x < 242; x += 14) {
+      path(ctx, `M${x} 94h6v5h-6Z`, ink.brass, 0.7);
+    }
+    ellipse(ctx, 139, 63, 48, 48, ink.copper, 1, ink.dark);
+    ellipse(ctx, 139, 63, 44, 44, ink.light, 0.9, ink.paper);
+    for (let index = 0; index < 5; index++) {
+      const angle = index * tau / 5 - Math.PI / 2;
+      const x = 139 + Math.cos(angle) * 27;
+      const y = 63 + Math.sin(angle) * 27;
+      ellipse(ctx, x, y, 11, 11, ink.brass, 0.9, ink.dark);
+      ellipse(ctx, x, y, 8, 8, ink.shadow, 0.7);
+    }
+    ellipse(ctx, 139, 63, 5, 5, ink.light, 0.9, ink.dark);
+    ellipse(ctx, 139, 63, 1.7, 1.7, ink.brass, 0.7);
+    path(ctx, "M88 111H217 M71 29v6m-3-3h6 M221 22v6m-3-3h6", ink.copper, 0.7);
+  }
+
+  const drawings = { profile: drawProfile, projects: drawProjects, hobbies: drawHobbies, comms: drawComms };
 
   function render(canvas) {
     const draw = drawings[canvas.dataset.diagram];

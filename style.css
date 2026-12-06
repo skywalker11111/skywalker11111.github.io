@@ -26,7 +26,7 @@ header { border-bottom: 1px solid #514432; background: #111310; }
 .seal i { width: .63rem; height: .63rem; top: .96rem; left: .81rem; }
 .seal b { width: .32rem; height: .32rem; top: .65rem; left: 1.51rem; }
 nav { display: flex; gap: clamp(.75rem, 3vw, 3rem); }
-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .15rem .25rem; color: #ded9ce; font-size: .94rem; }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .15rem .25rem; color: #ded9ce; font-size: .94rem; white-space: nowrap; }
 nav a:hover { color: var(--gold); }
 .hero { height: clamp(20rem, 33vw, 36rem); position: relative; isolation: isolate; border-bottom: 1px solid #574936; background: #39281c; }
 .hero-photo,.hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -40,11 +40,16 @@ nav a:hover { color: var(--gold); }
 .hero-inner { height: 100%; display: flex; align-items: flex-end; }
 h1 { margin-bottom: clamp(2.7rem,5vw,5.1rem); font: 400 clamp(4rem,7.5vw,8rem)/1.1 var(--display); letter-spacing: -.05em; color: #fff6e7; }
 h1::before { content: ""; display: block; width: 2.8rem; height: 2px; background: var(--gold); margin-bottom: 1.05rem; }
-.sections { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: clamp(.9rem,1.5vw,1.7rem); padding-block: clamp(2rem,3.5vw,3.6rem) clamp(2.5rem,5vw,5rem); }
-.sections section { background: #191a16; border: 1px solid var(--line); scroll-margin-block-start: 1rem; min-width: 0; }
+.sections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "about projects" "about hobbies" "about contact"; align-items: stretch; gap: clamp(.9rem,1.5vw,1.7rem); padding-block: clamp(2rem,3.5vw,3.6rem) clamp(2.5rem,5vw,5rem); }
+.sections section { display: grid; grid-template-columns: 39% minmax(0,1fr); background: #191a16; border: 1px solid var(--line); scroll-margin-block-start: 1rem; min-width: 0; }
+.sections #about { grid-area: about; display: block; }
+#projects { grid-area: projects; }
+#hobbies { grid-area: hobbies; }
+#contact { grid-area: contact; }
 .sections section:target { border-color: #bea074; }
 .sections section:focus { outline: none; }
-.plate { position: relative; overflow: hidden; border-bottom: 1px solid #393b30; background-color: #171914; background-image: linear-gradient(#afa0780a 1px,transparent 1px),linear-gradient(90deg,#afa0780a 1px,transparent 1px),radial-gradient(ellipse at 50% 72%,#947d4c18,transparent 68%); background-size: 20px 20px,20px 20px,100% 100%; }
+.plate { position: relative; display: grid; align-items: center; overflow: hidden; border-right: 1px solid #393b30; background-color: #171914; background-image: linear-gradient(#afa0780a 1px,transparent 1px),linear-gradient(90deg,#afa0780a 1px,transparent 1px),radial-gradient(ellipse at 50% 72%,#947d4c18,transparent 68%); background-size: 20px 20px,20px 20px,100% 100%; }
+#about .plate { border-right: 0; border-bottom: 1px solid #393b30; }
 .plate::before,.plate::after { content: ""; position: absolute; width: .38rem; height: .38rem; background: linear-gradient(#82765b,#82765b) center/1px 100% no-repeat,linear-gradient(#82765b,#82765b) center/100% 1px no-repeat; }
 .plate::before { left: .7rem; top: .7rem; }.plate::after { right: .7rem; bottom: .7rem; }
 canvas { display: block; width: 100%; height: clamp(6.7rem,9.5vw,9.4rem); }
@@ -58,15 +63,13 @@ dd a { text-decoration: underline; text-underline-offset: .18em; }
 dd a:hover { color: var(--gold); }
 @media (max-width: 700px) {
   .shell { width: 89%; }
+  .nav-inner { flex-wrap: wrap; gap: 0 .5rem; }
+  nav { gap: .5rem; }
   .hero { height: clamp(18rem,61vw,24rem); }
   .hero-photo { object-position: 68% 45%; }
   .hero-frame { inset: .75rem; }
   h1 { font-size: clamp(3rem,10vw,4.5rem); margin-bottom: 2rem; }
-  .sections { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.6rem 2rem; }
-  .sections section { display: grid; grid-template-columns: 39% minmax(0,1fr); }
-  .sections #about { display: block; }
-  #about .plate { border-right: 0; border-bottom: 1px solid #393b30; }
-  .plate { display: grid; align-items: center; border-bottom: 0; border-right: 1px solid #393b30; }
+  .sections { grid-template-columns: 1fr; grid-template-areas: "about" "projects" "hobbies" "contact"; gap: 1rem; padding-block: 1.6rem 2rem; }
   canvas { height: 6.2rem; }
   .content { padding: 1.1rem; }
   h2 { margin-bottom: .45rem; }
@@ -74,7 +77,8 @@ dd a:hover { color: var(--gold); }
   dl div + div { margin-top: .35rem; }
 }
 @media (max-width: 360px) {
-  nav { gap: .55rem; }
+  .nav-inner { flex-wrap: wrap; justify-content: center; gap: 0; padding-block: .3rem; }
+  nav { width: 100%; justify-content: space-between; gap: 0; }
   .content { padding: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
