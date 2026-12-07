@@ -57,9 +57,10 @@ canvas { display: block; width: 100%; height: clamp(6.7rem,9.5vw,9.4rem); }
 h2 { font: 400 clamp(1.5rem,1.95vw,2rem)/1.35 var(--display); letter-spacing: -.025em; margin: 0 0 .75rem; }
 dl, .content > p { color: #bbb8ab; }
 .bio { margin-top: .9rem; line-height: 1.75; }
-.hobby-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; }
-.hobby-list h3 { margin: 0 0 .25rem; color: var(--gold); font-size: 1rem; font-weight: 600; }
-.hobby-list p { color: #bbb8ab; line-height: 1.75; }
+.hobby-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; }
+.hobby-list h3 { display: inline; margin: 0 .3rem 0 0; color: var(--gold); font-size: 1rem; font-weight: 600; line-height: 1.75; }
+.hobby-list p { display: inline; color: #bbb8ab; line-height: 1.75; }
+.hobby-list .hobby-meta { display: block; padding-left: 1.7rem; margin-top: .15rem; }
 dl div { display: grid; grid-template-columns: 4.4rem 1fr; gap: .3rem; }
 dd { color: #c6a574; overflow-wrap: anywhere; min-width: 0; }
 dd a { text-decoration: underline; text-underline-offset: .18em; }
